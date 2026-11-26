@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice USDC Kit</title>
+  <meta name="description" content="Free, private, client-side invoice generator for freelancers: KRW, USD and USDC (EVM) with QR, VAT, withholding, 50/50 deposit split, EN/KO, PDF, JSON and CSV export.">
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand"><span class="logo" aria-hidden="true">&#9638;</span> <span id="brand-name">Invoice USDC Kit</span></div>
+    <div class="actions">
+      <button type="button" id="btn-lang" class="ghost" aria-label="Language">한국어</button>
+      <button type="button" id="btn-new" class="ghost" data-i18n="new">New</button>
+      <label class="ghost button-like"><span data-i18n="importJson">Import JSON</span><input type="file" id="file-import" accept="application/json,.json" hidden></label>
+      <button type="button" id="btn-json" class="ghost" data-i18n="exportJson">Export JSON</button>
+      <button type="button" id="btn-csv" class="ghost" data-i18n="exportCsv">Export CSV</button>
+      <button type="button" id="btn-share" class="ghost" data-i18n="shareLink">Copy pay link</button>
+      <button type="button" id="btn-print" class="primary" data-i18n="printPdf">Download PDF</button>
+    </div>
+  </header>
+
+  <div id="client-banner" class="client-banner no-print" hidden>
+    <span data-i18n="clientBanner">You are viewing an invoice shared with you. Nothing is sent to any server.</span>
+    <button type="button" id="btn-edit-copy" class="ghost" data-i18n="editCopy">Edit a copy</button>
+  </div>
+
+  <main class="layout">
+    <form id="editor" class="editor no-print" autocomplete="off" novalidate>
+      <fieldset>
+        <legend data-i18n="sectionInvoice">Invoice</legend>
+        <div class="grid3">
+          <label><span data-i18n="invoiceNo">Invoice #</span><input data-field="number"></label>
+          <label><span data-i18n="issueDate">Issue date</span><input type="date" data-field="issueDate"></label>
+          <label><span data-i18n="dueDate">Due date</span><input type="date" data-field="dueDate"></label>
+        </div>
+        <div class="grid3">
+          <label><span data-i18n="currency">Currency</span>
+            <select data-field="currency"><option value="KRW">KRW ₩</option><option value="USD">USD $</option><option value="USDC">USDC</option></select>
+          </label>
+          <label><span data-i18n="invoiceLang">Invoice language</span>
+            <select data-field="lang"><option value="en">English</option><option value="ko">한국어</option></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="grid2">
+        <div>
+          <h3 class="legend" data-i18n="from">From</h3>
+          <label><span data-i18n="name">Name / company</span><input data-field="from.name"></label>
+          <label><span data-i18n="email">Email</span><input data-field="from.email"></label>
+          <label><span data-i18n="address">Address</span><textarea rows="2" data-field="from.address"></textarea></label>
+          <label><span data-i18n="taxId">Tax / business ID</span><input data-field="from.taxId"></label>
+        </div>
+        <div>
+          <h3 class="legend" data-i18n="billTo">Bill to</h3>
+          <label><span data-i18n="name">Name / company</span><input data-field="client.name"></label>
+          <label><span data-i18n="email">Email</span><input data-field="client.email"></label>
+          <label><span data-i18n="address">Address</span><textarea rows="2" data-field="client.address"></textarea></label>
+          <label><span data-i18n="taxId">Tax / business ID</span><input data-field="client.taxId"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="items">Line items</legend>
+        <div id="items" class="items"></div>
+        <button type="button" id="btn-add-item" class="ghost small" data-i18n="addItem">+ Add item</button>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="sectionTax">Tax, withholding &amp; split</legend>
+        <div class="grid3">
+          <label><span data-i18n="discount">Discount (amount)</span><input inputmode="decimal" data-field="discount"></label>
+          <label><span data-i18n="taxMode">Tax mode</span>
+            <select data-field="taxMode">
+              <option value="exclusive" data-i18n="taxExclusive">Add tax on top</option>
+              <option value="inclusive" data-i18n="taxInclusive">Prices include tax</option>
+              <option value="none" data-i18n="taxNone">No tax</option>
+            </select>
+          </label>
+          <label><span data-i18n="taxRate">Tax / VAT %</span><input inputmode="decimal" data-field="taxRate"></label>
+        </div>
+        <div class="grid3">
+          <label><span data-i18n="withholdingRate">Withholding % (e.g. 3.3)</span><input inputmode="decimal" data-field="withholdingRate"></label>
+          <label><span data-i18n="depositPercent">Deposit %</span><input inputmode="decimal" data-field="depositPercent"></label>
+          <label><span data-i18n="stage">This invoice requests</span>
+            <select data-field="stage">
+              <option value="deposit" data-i18n="stageDeposit">Deposit</option>
+              <option value="final" data-i18n="stageFinal">Final balance</option>
+              <option value="full" data-i18n="stageFull">Full amount</option>
+            </select>
+          </label>
+        </div>
+        <div class="presets">
+          <span data-i18n="presets">Presets:</span>
+          <button type="button" class="chip" data-preset="kr-vat" data-i18n="presetKrVat">KR VAT 10%</button>
+          <button type="button" class="chip" data-preset="kr-freelancer" data-i18n="presetKrFree">KR freelancer 3.3%</button>
+          <button type="button" class="chip" data-preset="split" data-i18n="presetSplit">50/50 split</button>
+          <button type="button" class="chip" data-preset="none" data-i18n="presetNone">No tax</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="sectionPayment">Payment</legend>
+        <label><span data-i18n="bankDetails">Bank / wire / PayPal details</span><textarea rows="3" data-field="bankDetails"></textarea></label>
+        <label class="check"><input type="checkbox" data-field="acceptUsdc"> <span data-i18n="acceptUsdc">Accept USDC (EVM)</span></label>
+        <div class="grid3" id="usdc-fields">
+          <label><span data-i18n="network">Network</span><select data-field="usdcNetwork" id="sel-network"></select></label>
+          <label class="span2"><span data-i18n="wallet">Your wallet address (0x…)</span><input data-field="wallet" spellcheck="false" placeholder="0x…"></label>
+          <label id="rate-field"><span data-i18n="krwPerUsdc">KRW per 1 USDC</span><input inputmode="decimal" data-field="krwPerUsdc"></label>
+        </div>
+        <label><span data-i18n="notes">Notes / terms</span><textarea rows="2" data-field="notes"></textarea></label>
+      </fieldset>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p class="privacy" data-i18n="privacy">Private by design: everything runs in your browser. No account, no server, no tracking. Your draft is saved only in this browser.</p>
+    </form>
+
+    <section class="preview-wrap">
+      <article id="paper" class="paper" aria-label="Invoice preview"></article>
+    </section>
+  </main>
+
+  <footer class="cta no-print">
+    <div>
+      <strong data-i18n="ctaTitle">Run this under your own brand.</strong>
+      <span data-i18n="ctaText">Get the full white-label source (MIT-style license, tests, Gumroad-ready docs).</span>
+    </div>
+    <div class="cta-buttons">
+      <a id="cta-buy" class="primary button-like" rel="noopener" target="_blank" data-i18n="ctaBuy">Buy White-Label Source ($29)</a>
+      <a id="cta-custom" class="ghost button-like" rel="noopener" target="_blank" data-i18n="ctaCustom">Need Custom Automation? ($1,900)</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="invoice-core.js"></script>
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

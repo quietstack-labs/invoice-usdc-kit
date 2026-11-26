@@ -1,0 +1,24 @@
+Invoice USDC Kit - License
+Copyright (c) 2026 alborotar
+
+1. Free use (everyone)
+   You may use the hosted app, and run this source unmodified, to create invoices for
+   your own work. You may read and study the source code.
+
+2. Personal license (paid, US$29 per person)
+   Adds the right to modify and rebrand the app (name, colors, logo, links, defaults)
+   and host it for your own business or one legal entity you own.
+
+3. Agency / White-Label license (paid, US$79 per company)
+   Adds the right to deploy rebranded copies for an unlimited number of your clients,
+   and to include the app in paid client deliverables and services.
+
+Under every tier you may NOT resell, sublicense or redistribute this source code (or a
+lightly modified copy of it) as a template, starter kit, theme, or competing product.
+
+Proof of purchase is your Gumroad receipt. The software is provided "AS IS", without
+warranty of any kind. You are responsible for your tax calculations, invoices, wallet
+addresses and token contract addresses. Cryptocurrency transfers are irreversible:
+verify the network and the address before every payment. In no event shall the
+author be liable for any claim, damages or other liability arising from the use of
+the software.

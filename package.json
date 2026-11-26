@@ -1,0 +1,13 @@
+{
+  "name": "invoice-usdc-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency, client-side freelancer invoice generator for KRW, USD and EVM USDC with QR, VAT, withholding and deposit splits.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "scripts": {
+    "test": "node --test test/invoice.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
