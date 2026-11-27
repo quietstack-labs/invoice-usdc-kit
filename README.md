@@ -1,6 +1,6 @@
 # Invoice USDC Kit
 
-**Live app:** https://alborotar.github.io/invoice-usdc-kit/
+**Live app:** https://quietstack-labs.github.io/invoice-usdc-kit/
 
 A private, zero-dependency invoice generator for freelancers and agencies that bill in **KRW, USD or USDC on EVM chains**. It runs entirely in the browser: no account, no server, no tracking, nothing to install. Your draft is saved only in your own browser.
 
@@ -68,7 +68,7 @@ All amounts are rounded half-up to the currency's smallest unit: 1 won or 1 cent
 
 ## Custom work
 
-Need invoicing tied into your CRM, Stripe, Notion, Slack or on-chain payment detection? [Request custom automation](https://github.com/alborotar/invoice-usdc-kit/issues/new?labels=custom&title=Custom%20automation%20request). Projects start at $1,900.
+Need invoicing tied into your CRM, Stripe, Notion, Slack or on-chain payment detection? [Request custom automation](https://github.com/quietstack-labs/invoice-usdc-kit/issues/new?labels=custom&title=Custom%20automation%20request). Projects start at $1,900.
 
 ## License
 

@@ -1,5 +1,5 @@
 Invoice USDC Kit - License
-Copyright (c) 2026 alborotar
+Copyright (c) 2026 quietstack-labs
 
 1. Free use (everyone)
    You may use the hosted app, and run this source unmodified, to create invoices for
