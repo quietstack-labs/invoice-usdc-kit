@@ -1,5 +1,8 @@
 # Invoice USDC Kit
 
+💼 **Get the full kit:** [Freelancer Invoice & USDC Kit ($29)](https://playmaster72.gumroad.com/l/zbldni) — ready-to-use invoice templates, USDC payment-request flow and setup guide.
+
+
 **Live app:** https://quietstack-labs.github.io/invoice-usdc-kit/
 
 A private, zero-dependency invoice generator for freelancers and agencies that bill in **KRW, USD or USDC on EVM chains**. It runs entirely in the browser: no account, no server, no tracking, nothing to install. Your draft is saved only in your own browser.
