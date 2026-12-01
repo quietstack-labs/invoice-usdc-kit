@@ -1,6 +1,5 @@
 # Invoice USDC Kit
 
-💼 **Packaged on Gumroad:** [Freelancer Invoice & USDC Kit ($29)](https://playmaster72.gumroad.com/l/zbldni) — one-click packaged download that supports continued development.
 
 
 **Live app:** https://quietstack-labs.github.io/invoice-usdc-kit/
